@@ -14,7 +14,6 @@ const pageLinks = [
   { label: "Home", href: "/" },
   { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
-  { label: "Learnings", href: "/academy" },
 ];
 
 type SiteShellProps = {

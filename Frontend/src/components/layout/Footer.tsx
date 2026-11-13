@@ -7,6 +7,7 @@ const footerLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Research", href: "/research" },
+  { label: "Learnings", href: "/academy" },
   { label: "Contact", href: "/#contact" },
 ];
 
