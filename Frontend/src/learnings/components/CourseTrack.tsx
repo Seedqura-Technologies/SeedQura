@@ -44,7 +44,8 @@ function CourseCard({ entry }: { entry: TrackCourse }) {
                       {item.label}
                     </span>
                     <span className="min-w-0 text-[13px] leading-snug text-[var(--academy-muted)]">
-                      <span className="font-medium text-[var(--academy-ink)]">{item.title}</span> —{" "}
+                      <span className="font-medium text-[var(--academy-ink)]">{item.title}</span>
+                      {". "}
                       {item.description}
                     </span>
                   </li>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { internship } from "@/learnings/content/internship";
 import { Eyebrow } from "@/learnings/components/AcademyPanel";
 
-/** Netsci / IDEAS-style internship body — tracks, offer, how to apply, Register → form. */
+/** Internship body: research areas, offer, how to apply, Register → form. */
 export function InternshipSections() {
   const { tracks, whoCanApply, offer, howToApply, applyHref, ctaLabel, highlights } =
     internship;
@@ -10,15 +10,15 @@ export function InternshipSections() {
   return (
     <div className="flex flex-col gap-10">
       <section className="flex flex-col gap-3.5">
-        <Eyebrow>Research tracks</Eyebrow>
+        <Eyebrow>What you can work on</Eyebrow>
         <h2 className="text-[clamp(1.35rem,2.4vw,1.75rem)] font-semibold tracking-[-0.03em] text-[var(--academy-ink)]">
-          Two lab agents. One internship.
+          Research areas that look good on a portfolio
         </h2>
         <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--academy-muted)]">
-          You apply once. After selection we place you on NeuroVision or Sampoorna —
-          Seedqura’s two product lines.
+          Apply once. After selection we place you on a focused problem in one of these
+          areas, with mentors who ship for real.
         </p>
-        <div className="mt-1 grid gap-3 sm:grid-cols-2">
+        <div className="mt-1 grid gap-3 sm:grid-cols-3">
           {tracks.map((track) => (
             <article
               key={track.id}
@@ -56,7 +56,7 @@ export function InternshipSections() {
           </ul>
         </div>
         <div>
-          <Eyebrow>What we offer</Eyebrow>
+          <Eyebrow>What you walk away with</Eyebrow>
           <ul className="mt-3 flex flex-col gap-3">
             {offer.map((item) => (
               <li key={item.title}>
@@ -75,7 +75,7 @@ export function InternshipSections() {
       <section className="flex flex-col gap-3.5">
         <Eyebrow>How to apply</Eyebrow>
         <h2 className="text-[clamp(1.35rem,2.4vw,1.75rem)] font-semibold tracking-[-0.03em] text-[var(--academy-ink)]">
-          Register → selection → join
+          Register, get selected, start building
         </h2>
         <ol className="mt-1 grid gap-3 sm:grid-cols-3">
           {howToApply.map((item) => (
@@ -102,10 +102,10 @@ export function InternshipSections() {
             rel="noopener noreferrer"
             className="academy-btn-primary h-10 px-5 text-[14px]"
           >
-            {ctaLabel} — open application form
+            {ctaLabel}. Open application form
           </Link>
           <p className="mt-2 text-[12.5px] text-[var(--academy-muted)]">
-            Opens Google Form in a new tab. We’ll email you after review.
+            Opens Google Form in a new tab. We email you after review.
           </p>
         </div>
       </section>

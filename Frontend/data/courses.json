@@ -83,8 +83,8 @@
     {
       "id": "research-fellowship",
       "name": "Winter Research Internship",
-      "tagline": "NeuroVision · Sampoorna — research with the lab.",
-      "description": "A selection-based winter internship beside Seedqura’s two product lines. Register via form; we confirm seats by email.",
+      "tagline": "Repo, report, and a problem worth putting on your CV.",
+      "description": "A selection-based research internship for students who want GitHub-ready work, mentor feedback, and an internship certificate. Register on the form. We confirm seats by email.",
       "category": "Program",
       "level": "Intermediate–Advanced",
       "duration": "Winter cohort",
@@ -95,8 +95,8 @@
       "status": "Applications Open",
       "featured": true,
       "features": [
-        "Two tracks: NeuroVision & Sampoorna",
-        "Research-grade project and report",
+        "Healthcare AI · Vision · Applied GenAI",
+        "Research project, GitHub, and report",
         "Internship certificate on evaluation"
       ]
     }

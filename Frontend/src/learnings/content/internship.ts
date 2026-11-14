@@ -1,66 +1,83 @@
 import { RESEARCH_INTERNSHIP_APPLY_URL } from "@/lib/fellowship";
 
 /**
- * Winter Research Internship — lab intake (NeuroVision + Sampoorna).
- * Register opens the Google Form; selection email follows.
+ * Winter Research Internship. Register opens the Google Form; selection email follows.
  */
 export const internship = {
   id: "research-fellowship",
   name: "Winter Research Internship",
   shortName: "Research Internship",
-  eyebrow: "Seedqura Lab · Applications open",
+  eyebrow: "Seedqura Learnings · Applications open",
   headline: "Winter Research Internship",
-  tagline: "Sit with the lab. Ship work that belongs on a repo — not a certificate wall.",
+  tagline: "Build research you can show. Repo, report, and a real problem under mentor eyes.",
   deadlineLabel: "Applications open",
   periodLabel: "Winter cohort · live online",
   modeLabel: "Online · mentor-led",
   applyHref: RESEARCH_INTERNSHIP_APPLY_URL,
   ctaLabel: "Register",
-  /** Two lab tracks — Seedqura’s product agents. */
   tracks: [
     {
-      id: "neurovision",
-      name: "NeuroVision",
-      title: "Cerebral vasculature & clinical AI",
+      id: "healthcare-ai",
+      name: "Healthcare AI",
+      title: "Models that meet the ward",
       description:
-        "3D vessel comprehension, AR for surgery and training, and ML that surfaces what matters on the care floor.",
+        "Clinical signals, imaging, and decision support. Learn to ask research questions that survive a real care setting.",
     },
     {
-      id: "sampoorna",
-      name: "Sampoorna",
-      title: "Women’s continuous care",
+      id: "vision-ml",
+      name: "Vision & ML",
+      title: "Perception you can evaluate",
       description:
-        "One companion across cycles, habits, and pathways — dignity-first systems instead of fragmented wellness apps.",
+        "Detection, segmentation, and pipelines with honest baselines. Ship experiments recruiters can clone and run.",
+    },
+    {
+      id: "applied-genai",
+      name: "Applied GenAI",
+      title: "Systems, not demos",
+      description:
+        "Retrieval, evaluation, and grounded generation. Turn prompts into measurable research, not slideware.",
     },
   ],
   whoCanApply:
-    "Motivated undergraduate and postgraduate students in CS, AI/ML, data science, biomedical engineering, and related fields who want research-grade work with a real lab.",
+    "UG and PG students in CS, AI/ML, data science, biomedical, and related fields who want a research internship that ends in GitHub and a technical report, not a participation certificate alone.",
   offer: [
-    { title: "Hands-on research", body: "Literature → experiments → evaluation on a live lab problem." },
-    { title: "Expert mentorship", body: "Structured guidance from practitioners building Seedqura systems." },
-    { title: "Lab environment", body: "You work beside NeuroVision and Sampoorna — not toy datasets alone." },
-    { title: "Certificate of completion", body: "Internship certificate on successful evaluation; manuscript guidance where earned." },
+    {
+      title: "A real research problem",
+      body: "Literature review, experiments, and evaluation on one focused question, not a toy Kaggle weekend.",
+    },
+    {
+      title: "Mentor-led weekends",
+      body: "Live guidance from practitioners. You leave each block with commits and notes, not homework you never open.",
+    },
+    {
+      title: "Portfolio you can send",
+      body: "Public repo, technical report, and a demo. The kind of proof that opens internship and research chats.",
+    },
+    {
+      title: "Certificate + manuscript path",
+      body: "Internship certificate on successful evaluation, plus manuscript guidance where the work earns it.",
+    },
   ],
   howToApply: [
     {
       step: "01",
       title: "Register",
-      body: "Open the application form and submit your details, interests, and a short profile / resume.",
+      body: "Fill the application form with your details, interests, and a short profile or resume.",
     },
     {
       step: "02",
       title: "Selection",
-      body: "We review applications and confirm selected interns by email — seats are limited.",
+      body: "We review applications and email selected interns. Seats are limited.",
     },
     {
       step: "03",
       title: "Join the cohort",
-      body: "If selected, you receive onboarding, track placement (NeuroVision or Sampoorna), and session details.",
+      body: "Get onboarding, your research area, and session details. Then start shipping.",
     },
   ],
   highlights: [
-    "Two research tracks — NeuroVision and Sampoorna",
     "Selection-based · limited seats",
-    "Register first — we confirm by email",
+    "Live online · mentor-led",
+    "Register first. We confirm by email.",
   ],
 } as const;

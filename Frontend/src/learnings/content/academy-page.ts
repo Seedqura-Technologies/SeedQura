@@ -91,7 +91,7 @@ export const academyPage = {
   meta: {
     title: "Seedqura Learnings",
     description:
-      "Winter Research Internship beside NeuroVision and Sampoorna — plus weekend labs that end in GitHub repos.",
+      "Winter Research Internship and weekend labs that end in GitHub repos, reports, and work you can show.",
   },
 
   nav: {
@@ -151,7 +151,7 @@ export const academyPage = {
   home: {
     hero: {
       title: "Winter Research Internship",
-      lede: "Applications open — NeuroVision and Sampoorna tracks. Register on the form; we confirm selected interns by email.",
+      lede: "Applications open. Ship research you can put on a CV: GitHub, report, and mentor-led work. Register on the form. We confirm selected interns by email.",
       cta: "Register",
       ctaHref: "https://forms.gle/TXSXgLLYj4Wjnxjg7",
       secondaryCta: "Browse programs",
@@ -192,10 +192,10 @@ export const academyPage = {
         },
         {
           id: "researchers",
-          audience: "For researchers",
+          audience: "For students",
           title: "Winter Research Internship",
           description:
-            "NeuroVision and Sampoorna tracks — register on the form; we confirm selected interns by email.",
+            "Selection-based research internship. Repo, report, and a problem worth talking about. Register on the form. We confirm by email.",
           href: "/academy/courses/research-fellowship",
           mesh: "citrus" as MeshVariant,
         },
@@ -314,9 +314,9 @@ export const academyPage = {
         id: "internship-open",
         kind: "Meeting",
         club: "Research",
-        title: "Winter Research Internship — applications open",
+        title: "Winter Research Internship. Applications open",
         posterTitle: "Research Internship",
-        posterSub: "NeuroVision · Sampoorna · selection-based",
+        posterSub: "Selection-based · mentor-led · live online",
         start: "2026-11-14T09:00:00+05:30",
         end: "2026-12-31T23:59:00+05:30",
         timeLabel: "Applications open",
@@ -333,29 +333,27 @@ export const academyPage = {
     hero: {
       title: "Programs",
       subtitle: "Internship and weekend labs",
-      lede: "Winter Research Internship beside NeuroVision and Sampoorna — plus weekend labs. Register first; we confirm by email.",
+      lede: "Winter Research Internship plus weekend labs. Register first. We confirm by email.",
       mesh: "sky" as MeshVariant,
     },
     about: {
       eyebrow: "About the programs",
-      title: "Programs sit beside the lab",
+      title: "Programs built for students who ship",
       body: [
-        "Seedqura programs are shaped by practitioners — clinicians, builders, and researchers — with work that ties back to real lab lines. Every program ends in something runnable: a repo, a dataset, an API.",
-        "The internship places you on NeuroVision or Sampoorna. Weekend labs run live so you keep your weekdays — you commit code in session, not after it.",
+        "Seedqura Learnings is for students who want proof on a portfolio: a repo, a dataset, an API, or a research report. Mentors come from practice, not slide decks alone.",
+        "The Winter Research Internship is our research track. Weekend labs run live so you keep your weekdays. You commit code in session, not after it.",
       ],
-      mediaMesh: "lagoon" as MeshVariant,
-      mediaLabel: "Course walkthrough",
     },
     tracks: [
       {
         id: "research",
         eyebrow: "Applications open",
         title: "Winter Research Internship",
-        lede: "One form. Two lab tracks — NeuroVision and Sampoorna. Selection-based; we confirm by email.",
+        lede: "One form. Selection-based seats. Healthcare AI, vision, and applied GenAI problems that look good on a student CV.",
         courses: [
           {
             id: "research-fellowship",
-            eyebrow: "NeuroVision · Sampoorna",
+            eyebrow: "Great for a serious AI portfolio",
             mesh: "tide" as MeshVariant,
           },
         ],
@@ -578,7 +576,7 @@ export const academyPage = {
       {
         id: "research",
         title: "Research internship",
-        description: "NeuroVision and Sampoorna — register on the form; selection by email.",
+        description: "Repo, report, mentor-led research. Register on the form. Selection by email.",
         href: "/academy/courses/research-fellowship",
         mesh: "tide" as MeshVariant,
       },
@@ -615,7 +613,7 @@ export const academyPage = {
         tag: "Internship",
         date: "Applications open",
         title: "Winter Research Internship applications are open",
-        body: "Two tracks — NeuroVision and Sampoorna. Register on the form; we confirm selected interns by email.",
+        body: "Build research you can show: GitHub, report, and mentor feedback. Register on the form. We confirm selected interns by email.",
         href: "/academy/courses/research-fellowship",
         mesh: "tide" as MeshVariant,
       },
@@ -624,7 +622,7 @@ export const academyPage = {
 
   joinBanner: {
     title: "Winter Research Internship is open.",
-    lede: "NeuroVision · Sampoorna. Register on the form — we’ll confirm selected interns by email.",
+    lede: "Selection-based seats for students who want proof, not just a certificate. Register on the form. We confirm by email.",
     cta: "Register",
     ctaHref: "https://forms.gle/TXSXgLLYj4Wjnxjg7",
     secondaryCta: "Internship details",

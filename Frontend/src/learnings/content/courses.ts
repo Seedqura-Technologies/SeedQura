@@ -154,9 +154,9 @@ export const COURSES: CatalogCourse[] = [
   {
     id: "research-fellowship",
     name: "Winter Research Internship",
-    tagline: "NeuroVision · Sampoorna — research with the lab.",
+    tagline: "Repo, report, and a problem worth putting on your CV.",
     description:
-      "A selection-based winter internship beside Seedqura’s two product lines. Register via form; we confirm seats by email.",
+      "A selection-based research internship for students who want GitHub-ready work, mentor feedback, and an internship certificate. Register on the form. We confirm seats by email.",
     category: "Program",
     level: "Intermediate–Advanced",
     duration: "Winter cohort",
@@ -167,13 +167,13 @@ export const COURSES: CatalogCourse[] = [
     status: "Applications Open",
     featured: true,
     features: [
-      "Two tracks: NeuroVision & Sampoorna",
-      "Research-grade project and report",
+      "Healthcare AI · Vision · Applied GenAI",
+      "Research project, GitHub, and report",
       "Internship certificate on evaluation",
     ],
     ctaLabel: "Register",
     ctaHref: "/academy/courses/research-fellowship",
-    /** Google Form — opens in a new tab from Register CTAs. */
+    /** Google Form. Opens in a new tab from Register CTAs. */
     enrollHref: RESEARCH_INTERNSHIP_APPLY_URL,
   },
 ];
@@ -334,28 +334,28 @@ const DETAILS: Record<string, Omit<CourseDetail, keyof CatalogCourse>> = {
     ctaHeadline: "Ready to label like a pro?",
   },
   "research-fellowship": {
-    heroHeadline: "Research with the lab — not another certificate mill.",
-    heroSubline: "Winter cohort · online · NeuroVision & Sampoorna tracks",
-    projectStory: "Lab-aligned research portfolio",
+    heroHeadline: "The research internship that ends in proof, not just a PDF.",
+    heroSubline: "Winter cohort · live online · selection-based",
+    projectStory: "Student research portfolio",
     uspChips: [
       "Selection-based",
-      "Two lab tracks",
+      "Mentor-led research",
       "Register → form → email confirmation",
     ],
     premiumBlurb:
-      "A structured winter research internship beside Seedqura’s two product agents — NeuroVision (cerebral vasculature & clinical AI) and Sampoorna (women’s continuous care). You register on the form; we select, place you on a track, and confirm by email.",
+      "A structured winter research internship for students who want more than another certificate. You pick up a focused AI problem, run real experiments under mentor guidance, and leave with a GitHub repo, a technical report, and work you can actually talk about in interviews.",
     learnings: [
-      "Formulate a research problem tied to a live lab line",
+      "Frame a research question that is narrow enough to finish and sharp enough to matter",
       "Run an end-to-end workflow from data to model to evaluation",
       "Design experiments with baselines and honest comparative analysis",
-      "Produce research documentation, GitHub, and a final demo",
-      "Draft a manuscript with submission guidance where earned",
+      "Ship research docs, a clean GitHub repo, and a final demo",
+      "Draft a manuscript with submission guidance where the work earns it",
     ],
     deliverables: [
       {
-        label: "Track",
-        title: "NeuroVision or Sampoorna placement",
-        description: "One serious problem under a Seedqura product line",
+        label: "Project",
+        title: "Focused research problem",
+        description: "One serious question in healthcare AI, vision, or applied GenAI",
       },
       {
         label: "Code",
@@ -375,17 +375,17 @@ const DETAILS: Record<string, Omit<CourseDetail, keyof CatalogCourse>> = {
     ],
     tools: "Python · PyTorch / TensorFlow · OpenCV · Jupyter · GitHub · Colab",
     audience:
-      "UG and PG students in CS, AI/ML, data, and biomedical fields who want lab-grade work. Application required.",
+      "UG and PG students in CS, AI/ML, data, and biomedical fields who want research-grade work on their CV. Application required.",
     prerequisites: "Solid Python · ML fundamentals preferred · selection by application",
     trustLine:
       "Internship certificate on successful evaluation. Manuscript preparation with submission guidance.",
     honestyLines: [
       "We do not guarantee conference or journal acceptance.",
-      "Seats are limited. Track placement follows selection.",
-      "Register on the form first — payment details, if any, come only after selection by email.",
+      "Seats are limited. Area placement follows selection.",
+      "Register on the form first. Payment details, if any, come only after selection by email.",
     ],
     ecosystemLine: "Finished a Seedqura weekend lab? The internship is the research next step.",
-    ctaHeadline: "Register on the form. We’ll confirm selected interns by email.",
+    ctaHeadline: "Register on the form. We confirm selected interns by email.",
   },
 };
 
