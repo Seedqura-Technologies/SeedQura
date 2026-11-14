@@ -35,6 +35,12 @@ Frontend/public/logo-original.png
 *.tsbuildinfo
 next-env.d.ts
 
+# Large Playwright scrape assets (keep JSON measurements in repo if needed)
+Frontend-v2/public/media/_layout-scrape/*.png
+Frontend-v2/public/media/_layout-scrape/full-*.png
+Frontend-v2/src/content/layout-dark-1440.json
+Frontend-v2/src/content/collage-dom.json
+
 # macOS AppleDouble / resource forks
 ._*
 **/._*

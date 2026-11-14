@@ -31,9 +31,15 @@ export type FellowshipInstallmentInfo = {
   fullyPaid: boolean;
 };
 
-/** Public application form (LinkedIn + website Apply for Selection). */
+/**
+ * Public application form — Winter Research Internship launch.
+ * Register / Apply CTAs open this form; payment (if any) stays off the public face.
+ */
 export const RESEARCH_FELLOWSHIP_APPLY_URL =
-  "https://forms.gle/DnkQ8Km3GTPzqwjr6";
+  "https://forms.gle/TXSXgLLYj4Wjnxjg7";
+
+/** Alias for internship-facing copy. */
+export const RESEARCH_INTERNSHIP_APPLY_URL = RESEARCH_FELLOWSHIP_APPLY_URL;
 
 export const RESEARCH_FELLOWSHIP_PAY_PATH = `/enroll/${RESEARCH_FELLOWSHIP_ID}`;
 

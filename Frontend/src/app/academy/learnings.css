@@ -1,0 +1,195 @@
+/* Learnings OA shell — ported from Frontend-v2 */
+/* —— Seedqura Learnings (OpenAI Academy IA · premium white chrome) —— */
+.academy-shell {
+  /* Chrome */
+  --academy-page: #f5f5f5;
+  --academy-page-2: #f7f7f8;
+  --academy-panel: #ffffff;
+  --academy-rail: #fcfcfd;
+  --academy-ink: #0f1115;
+  --academy-ink-2: #35373d;
+  --academy-muted: #6a6f7a;
+  --academy-muted-2: #9096a1;
+  --academy-line: #e7e8ea;
+  --academy-line-soft: #f0f1f3;
+  --academy-cyan: #00a3e0;
+  --academy-cyan-hover: #0090c8;
+  --academy-cyan-ink: #0a7aa6;
+  --academy-cyan-soft: #e6f5fd;
+  --academy-sidebar: 15.5rem;
+  /* Phone → tablet → desktop gutters; stays calm under zoom */
+  --academy-gutter: clamp(0.875rem, 2.4vw, 1.75rem);
+  --academy-max: min(66rem, 100%);
+  --academy-shell-max: 112rem;
+  --academy-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 8px 24px rgba(16, 24, 40, 0.05);
+  --academy-shadow-lift:
+    0 2px 4px rgba(16, 24, 40, 0.05),
+    0 16px 36px rgba(16, 24, 40, 0.09);
+
+  /* shadcn tokens → light premium */
+  --background: #f5f5f5;
+  --foreground: #0f1115;
+  --card: #ffffff;
+  --card-foreground: #0f1115;
+  --popover: #ffffff;
+  --popover-foreground: #0f1115;
+  --primary: #00a3e0;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f2f4;
+  --secondary-foreground: #0f1115;
+  --muted: #f1f2f4;
+  --muted-soft: #6a6f7a;
+  --muted-foreground: #6a6f7a;
+  --accent: #e6f5fd;
+  --accent-foreground: #0a7aa6;
+  --border: #e7e8ea;
+  --border-strong: #d9dbdf;
+  --input: #e2e3e7;
+  --ring: #00a3e0;
+
+  /* Map shadcn utility tokens used by learnings/ui */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: #dc2626;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: 0.625rem;
+  --radius-md: 0.5rem;
+
+  background: var(--academy-page);
+  color: var(--academy-ink);
+  font-family: var(--font-academy), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.academy-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Main column measure inside the shell */
+.academy-container {
+  width: min(100%, var(--academy-max));
+  margin-inline: auto;
+}
+
+/*
+ * Responsive grids — one place so routes stay consistent.
+ * Phone: 1 · tablet: 2 · desktop (xl+ with rail): 3–4
+ */
+.academy-grid-tracks {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.academy-grid-cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .academy-grid-tracks,
+  .academy-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .academy-grid-tracks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .academy-grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* White panel — the OpenAI Academy "sheet" */
+.academy-panel {
+  background: var(--academy-panel);
+  border-radius: 1.25rem;
+  box-shadow: var(--academy-shadow);
+}
+
+/* Interactive white card */
+.academy-card {
+  background: var(--academy-panel);
+  border: 1px solid var(--academy-line);
+  border-radius: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.academy-card:hover {
+  border-color: var(--academy-border-strong, #d9dbdf);
+  box-shadow: var(--academy-shadow-lift);
+}
+
+/* Primary CTA — OpenAI Academy Register style: cyan fill, white type */
+.academy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.9rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: var(--academy-cyan);
+  color: #ffffff !important;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.academy-btn-primary:hover {
+  background: var(--academy-cyan-hover);
+  color: #ffffff !important;
+}
+
+.academy-btn-primary:focus-visible {
+  outline: 2px solid var(--academy-cyan);
+  outline-offset: 2px;
+}
+
+.academy-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.academy-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mesh posters use Paper Design WebGL shaders (see MeshGradient.tsx).
+ * CSS wash is set inline as a mount-time fallback — no blob layers needed. */
+
+.lab-shell {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.12);
+  --muted-soft: rgba(255, 255, 255, 0.72);
+  --muted-foreground: rgba(255, 255, 255, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  background: #000000;
+  color: #ffffff;
+}

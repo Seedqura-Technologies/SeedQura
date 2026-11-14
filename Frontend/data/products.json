@@ -2,16 +2,16 @@
   "products": [
     {
       "id": "academy",
-      "name": "Research Fellowship",
+      "name": "Winter Research Internship",
       "status": "Applications Open",
-      "description": "3-month, selection-based research program — live weekends, mentor-led groups, publication-oriented output. ₹19,999 incl. GST.",
+      "description": "Selection-based winter internship beside NeuroVision and Sampoorna. Register on the form; we confirm by email.",
       "features": [
-        "3 months · live weekends",
-        "5 research groups · 30 seats",
+        "Two tracks — NeuroVision & Sampoorna",
+        "Live online · mentor-led",
         "GitHub + technical report + manuscript draft",
         "Selection-based enrollment"
       ],
-      "cta": { "label": "Apply for Selection", "href": "https://forms.gle/DnkQ8Km3GTPzqwjr6" },
+      "cta": { "label": "Register", "href": "https://forms.gle/TXSXgLLYj4Wjnxjg7" },
       "image": "/images/products/academy.jpg",
       "featured": true
     },

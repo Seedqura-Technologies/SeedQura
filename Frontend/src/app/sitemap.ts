@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getLabCourseDetailIds } from "@/content/academy/lab-courses";
+import { getCourseIds } from "@/learnings/content/courses";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base =
@@ -12,7 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/research",
     "/academy",
-    ...getLabCourseDetailIds().map((id) => `/academy/${id}`),
+    "/academy/courses",
+    "/academy/events",
+    "/academy/content",
+    ...getCourseIds().map((id) => `/academy/courses/${id}`),
+    // Legacy course URLs still redirect
+    ...getCourseIds().map((id) => `/academy/${id}`),
     "/privacy",
     "/terms",
     "/cookies",
@@ -20,10 +25,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/disclaimer",
   ];
 
-  return pages.map((path, i) => ({
+  return pages.map((path) => ({
     url: `${base}${path}`,
     lastModified,
-    changeFrequency: path.startsWith("/privacy") || path.startsWith("/terms") ? "yearly" as const : "monthly" as const,
-    priority: path === "" ? 1 : path.match(/^\/(privacy|terms|cookies|refund|disclaimer)/) ? 0.5 : 0.8,
+    changeFrequency: path.match(/^\/(privacy|terms|cookies|refund|disclaimer)/)
+      ? ("yearly" as const)
+      : ("monthly" as const),
+    priority:
+      path === ""
+        ? 1
+        : path.match(/^\/(privacy|terms|cookies|refund|disclaimer)/)
+          ? 0.5
+          : 0.8,
   }));
 }
