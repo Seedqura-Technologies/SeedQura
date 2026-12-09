@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { seoCopy, siteConfig } from "@/lib/seo";
 
+/** Keep this file dependency-free so the OG bundle stays under Edge size limits. */
 export const runtime = "edge";
-export const alt = seoCopy.ogAlt;
+export const alt = "Seedqura — independent research lab for clinic and field";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
               lineHeight: 1,
             }}
           >
-            {siteConfig.name}
+            Seedqura
           </div>
           <div
             style={{
@@ -69,9 +69,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Systems we can show</span>
-          <span>
-            {siteConfig.address.street}, {siteConfig.address.locality}
-          </span>
+          <span>Defense Colony, Roorkee</span>
         </div>
       </div>
     ),
