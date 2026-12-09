@@ -1,0 +1,141 @@
+/*
+ * Lab canvas (`/`, `/about`) — dark story surface ported from Frontend-v2.
+ * Next keeps route CSS loaded after client-side navigation, so every rule is
+ * scoped to `.lab-shell` (or `.cgr-*` for the portalled Get in touch dialog)
+ * to keep Learnings, auth, and the app chrome untouched.
+ */
+
+.lab-shell {
+  --page-gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --page-max: 70rem;
+  --page-wide: 78rem;
+  --measure: 42.25rem;
+  --section-y: clamp(5.5rem, 10vw, 9rem);
+  --display: clamp(2.35rem, 5.8vw, 4.5rem);
+  --title: clamp(1.75rem, 3.4vw, 2.85rem);
+  --body: clamp(1.02rem, 1.15vw, 1.125rem);
+  --muted-soft: rgba(255, 255, 255, 0.72);
+  --accent-marker: #3b82f6;
+
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  text-rendering: optimizeLegibility;
+}
+
+.lab-shell ::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+.lab-shell .page-shell {
+  width: min(100% - (var(--page-gutter) * 2), var(--page-max));
+  margin-inline: auto;
+}
+
+.lab-shell .page-shell-wide {
+  width: min(100% - (var(--page-gutter) * 2), var(--page-wide));
+  margin-inline: auto;
+}
+
+.lab-shell .page-shell-narrow {
+  width: min(100% - (var(--page-gutter) * 2), var(--measure));
+  margin-inline: auto;
+}
+
+.lab-shell .display-title {
+  font-size: var(--display);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+
+.lab-shell .section-title {
+  font-size: var(--title);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
+
+.lab-shell .body-copy {
+  font-size: var(--body);
+  line-height: 1.7;
+  color: var(--muted-soft);
+  font-weight: 400;
+}
+
+.lab-shell .quote-copy {
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+}
+
+.lab-shell .marker-script {
+  font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+  color: var(--accent-marker);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  transform: rotate(-2deg);
+}
+
+/* Inside Tailwind's base layer so `h-full` / `object-*` utilities still win. */
+@layer base {
+  .lab-shell .media-fill img,
+  .lab-shell .media-fill video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* —— Get in touch dialog (Radix portal renders outside .lab-shell) —— */
+@keyframes cgr-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cgr-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cgr-pop-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cgr-pop-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+.cgr-dialog-overlay[data-state="open"] {
+  animation: cgr-fade-in 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cgr-dialog-overlay[data-state="closed"] {
+  animation: cgr-fade-out 150ms ease-in both;
+}
+
+.cgr-dialog-content[data-state="open"] {
+  animation: cgr-pop-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cgr-dialog-content[data-state="closed"] {
+  animation: cgr-pop-out 200ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-shell *,
+  .lab-shell *::before,
+  .lab-shell *::after,
+  .cgr-dialog-overlay,
+  .cgr-dialog-content {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

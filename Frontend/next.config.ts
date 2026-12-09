@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  async redirects() {
+    return [{ source: "/team", destination: "/about", permanent: true }];
+  },
+
   // Skip the Next.js serverless proxy hop — forward auth API calls straight to Express.
   async rewrites() {
     const api = (process.env.API_URL || "http://localhost:3001").replace(

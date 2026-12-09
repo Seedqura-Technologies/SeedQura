@@ -62,7 +62,7 @@ export default function ResearchPage() {
 
           <div className="mt-14">
             <Link
-              href="/#neurovision"
+              href="/#series"
               className="text-sm font-semibold transition-colors hover:opacity-80"
               style={{ color: "var(--accent)" }}
             >
