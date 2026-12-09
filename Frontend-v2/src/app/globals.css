@@ -1,0 +1,524 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background-elevated: #0a0a0a;
+  --muted: oklch(0.97 0 0);
+  --muted-soft: rgba(255, 255, 255, 0.48);
+  --border: oklch(0.922 0 0);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent-marker: #3b82f6;
+  --pill: rgba(255, 255, 255, 0.08);
+  --pill-active: #ffffff;
+  --pill-active-fg: #000000;
+
+  /* Exact layout tokens (match layout.ts) */
+  --page-gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --page-max: 70rem;
+  --page-wide: 78rem;
+  --measure: 42.25rem;
+  --gap-mosaic: clamp(0.875rem, 1.4vw, 1.5rem);
+  --gap-stack: clamp(0.875rem, 1.4vw, 1.5rem);
+  --section-y: clamp(5.5rem, 10vw, 9rem);
+
+  --display: clamp(2.35rem, 5.8vw, 4.5rem);
+  --title: clamp(1.75rem, 3.4vw, 2.85rem);
+  --body: clamp(1.02rem, 1.15vw, 1.125rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent-marker: var(--accent-marker);
+  --color-pill: var(--pill);
+  --color-pill-active: var(--pill-active);
+  --color-pill-active-fg: var(--pill-active-fg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-academy, var(--font-geist-sans)), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+  /* Keep type readable under browser zoom; never lock pinch-zoom. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/*
+ * Default media: never blow past the box (breaks zoom + mentor avatars).
+ * Framed covers use `.media-fill` or absolute inset utilities in components.
+ * Must stay inside @layer base: unlayered rules beat every Tailwind utility,
+ * so `height: auto` here would silently cancel `h-full` on framed media.
+ */
+@layer base {
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .media-fill img,
+  .media-fill video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.page-shell {
+  width: min(100% - (var(--page-gutter) * 2), var(--page-max));
+  margin-inline: auto;
+}
+
+.page-shell-wide {
+  width: min(100% - (var(--page-gutter) * 2), var(--page-wide));
+  margin-inline: auto;
+}
+
+.page-shell-narrow {
+  width: min(100% - (var(--page-gutter) * 2), var(--measure));
+  margin-inline: auto;
+}
+
+.display-title {
+  font-size: var(--display);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+
+.section-title {
+  font-size: var(--title);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
+
+.body-copy {
+  font-size: var(--body);
+  line-height: 1.7;
+  color: var(--muted-soft);
+  font-weight: 400;
+}
+
+.quote-copy {
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+}
+
+.marker-script {
+  font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+  color: var(--accent-marker);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  transform: rotate(-2deg);
+}
+
+/* —— Overview mosaic (legacy class hooks; collage uses measured flex rails) —— */
+.overview-mosaic {
+  display: contents;
+}
+
+/* —— Second offset gallery —— */
+.offset-gallery {
+  display: grid;
+  gap: var(--gap-mosaic);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "driver"
+    "tech"
+    "garage";
+}
+
+.offset-gallery__driver {
+  grid-area: driver;
+}
+
+.offset-gallery__tech {
+  grid-area: tech;
+}
+
+.offset-gallery__garage {
+  grid-area: garage;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .offset-gallery {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+    grid-template-areas:
+      "driver tech"
+      "driver garage";
+  }
+
+  .offset-gallery__driver {
+    align-self: start;
+  }
+
+  .offset-gallery__garage {
+    width: 86%;
+    justify-self: end;
+  }
+}
+
+/* —— Team grid —— */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem) clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+@media (min-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.75rem;
+  }
+}
+
+/* —— Data pair (white card + photo) —— */
+.data-pair {
+  display: grid;
+  gap: var(--gap-mosaic);
+}
+
+@media (min-width: 768px) {
+  .data-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .data-pair > * {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* —— Seedqura Learnings (OpenAI Academy IA · premium white chrome) —— */
+.academy-shell {
+  /* Chrome */
+  --academy-page: #f5f5f5;
+  --academy-page-2: #f7f7f8;
+  --academy-panel: #ffffff;
+  --academy-rail: #fcfcfd;
+  --academy-ink: #0f1115;
+  --academy-ink-2: #35373d;
+  --academy-muted: #6a6f7a;
+  --academy-muted-2: #9096a1;
+  --academy-line: #e7e8ea;
+  --academy-line-soft: #f0f1f3;
+  --academy-cyan: #00a3e0;
+  --academy-cyan-hover: #0090c8;
+  --academy-cyan-ink: #0a7aa6;
+  --academy-cyan-soft: #e6f5fd;
+  --academy-sidebar: 15.5rem;
+  /* Phone → tablet → desktop gutters; stays calm under zoom */
+  --academy-gutter: clamp(0.875rem, 2.4vw, 1.75rem);
+  --academy-max: min(66rem, 100%);
+  --academy-shell-max: 112rem;
+  --academy-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 8px 24px rgba(16, 24, 40, 0.05);
+  --academy-shadow-lift:
+    0 2px 4px rgba(16, 24, 40, 0.05),
+    0 16px 36px rgba(16, 24, 40, 0.09);
+
+  /* shadcn tokens → light premium */
+  --background: #f5f5f5;
+  --foreground: #0f1115;
+  --card: #ffffff;
+  --card-foreground: #0f1115;
+  --popover: #ffffff;
+  --popover-foreground: #0f1115;
+  --primary: #00a3e0;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f2f4;
+  --secondary-foreground: #0f1115;
+  --muted: #f1f2f4;
+  --muted-soft: #6a6f7a;
+  --muted-foreground: #6a6f7a;
+  --accent: #e6f5fd;
+  --accent-foreground: #0a7aa6;
+  --border: #e7e8ea;
+  --border-strong: #d9dbdf;
+  --input: #e2e3e7;
+  --ring: #00a3e0;
+
+  background: var(--academy-page);
+  color: var(--academy-ink);
+  font-family: var(--font-heading);
+  min-height: 100%;
+}
+
+/* Main column measure inside the shell */
+.academy-container {
+  width: min(100%, var(--academy-max));
+  margin-inline: auto;
+}
+
+/*
+ * Responsive grids — one place so routes stay consistent.
+ * Phone: 1 · tablet: 2 · desktop (xl+ with rail): 3–4
+ */
+.academy-grid-tracks {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.academy-grid-cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .academy-grid-tracks,
+  .academy-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .academy-grid-tracks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .academy-grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* White panel — the OpenAI Academy "sheet" */
+.academy-panel {
+  background: var(--academy-panel);
+  border-radius: 1.25rem;
+  box-shadow: var(--academy-shadow);
+}
+
+/* Interactive white card */
+.academy-card {
+  background: var(--academy-panel);
+  border: 1px solid var(--academy-line);
+  border-radius: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.academy-card:hover {
+  border-color: var(--academy-border-strong, #d9dbdf);
+  box-shadow: var(--academy-shadow-lift);
+}
+
+/* Primary CTA — OpenAI Academy Register style: cyan fill, white type */
+.academy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.9rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: var(--academy-cyan);
+  color: #ffffff !important;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.academy-btn-primary:hover {
+  background: var(--academy-cyan-hover);
+  color: #ffffff !important;
+}
+
+.academy-btn-primary:focus-visible {
+  outline: 2px solid var(--academy-cyan);
+  outline-offset: 2px;
+}
+
+.academy-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.academy-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mesh posters use Paper Design WebGL shaders (see MeshGradient.tsx).
+ * CSS wash is set inline as a mount-time fallback — no blob layers needed. */
+
+.lab-shell {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.12);
+  --muted-soft: rgba(255, 255, 255, 0.72);
+  --muted-foreground: rgba(255, 255, 255, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  background: #000000;
+  color: #ffffff;
+}

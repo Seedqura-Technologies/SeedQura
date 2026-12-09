@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48" fill="none" role="img" aria-label="DPIIT">
+  <title>DPIIT</title>
+  <rect x="1.25" y="8.25" width="31.5" height="31.5" rx="8" stroke="#F3F3F3" stroke-width="1.5" fill="none"/>
+  <path fill="#F3F3F3" d="M11.2 30.6V17.4h5.6c3.7 0 5.9 1.9 5.9 4.9 0 3-2.2 4.9-5.9 4.9h-2.7v3.4h-2.9Zm2.9-6.1h2.5c1.7 0 2.7-.9 2.7-2.2s-1-2.2-2.7-2.2h-2.5v4.4Z"/>
+  <path fill="#F3F3F3" d="M44 17.2h3.6v14.1h7.8v3.1H44V17.2Zm16.2 0h3.6v17.2h-3.6V17.2Zm8.4 0h3.6v14.1h7.8v3.1H68.6V17.2Zm16.2 0h3.6v17.2h-3.6V17.2Zm8.2 0h12.2v3.1H96.6v4.1h7.4v3.1h-7.4v3.8h9.1v3.1H93V17.2Z"/>
+</svg>

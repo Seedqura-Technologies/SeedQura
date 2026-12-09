@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="56" viewBox="0 0 280 56" fill="none" role="img" aria-label="Startup India">
+  <title>Startup India</title>
+  <!--
+    Monochrome recognition wordmark for DPIIT-recognised startups.
+    Official colour logo use on websites still needs DPIIT approval via startupindia.gov.in logo request.
+  -->
+  <text x="0" y="36" fill="#F5F5F5" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.035em">#StartupIndia</text>
+  <g fill="#F5F5F5">
+    <rect x="228" y="28" width="12" height="14" rx="1.5"/>
+    <rect x="244" y="18" width="12" height="24" rx="1.5"/>
+    <rect x="260" y="6" width="12" height="36" rx="1.5"/>
+  </g>
+</svg>

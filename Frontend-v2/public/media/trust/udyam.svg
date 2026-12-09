@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" fill="none" role="img" aria-label="Udyam MSME">
+  <title>Udyam MSME</title>
+  <!-- Monochrome Udyam-style lockup for registered MSMEs — not an official ministry asset file -->
+  <circle cx="28" cy="28" r="24" stroke="#F5F5F5" stroke-width="1.75" fill="none"/>
+  <circle cx="28" cy="28" r="17.5" stroke="#F5F5F5" stroke-width="1" fill="none" opacity="0.45"/>
+  <!-- stylized U -->
+  <path d="M18.5 16.5v12.2c0 5.4 3.8 8.8 9.5 8.8s9.5-3.4 9.5-8.8V16.5" stroke="#F5F5F5" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <text x="64" y="26" fill="#F5F5F5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="0.06em">UDYAM</text>
+  <text x="64" y="44" fill="#F5F5F5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="0.28em" opacity="0.7">MSME</text>
+</svg>

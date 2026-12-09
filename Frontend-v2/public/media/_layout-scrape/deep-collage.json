@@ -1,0 +1,21 @@
+{
+  "tokens": {
+    "html": {
+      "--grid-gap": "",
+      "--header-h": "4rem",
+      "--page-top-space": "",
+      "--hero-aspect-ratio": "",
+      "--hero-aspect-ratio-mobile": "",
+      "--hero-top": "",
+      "--spacing": ".25rem"
+    },
+    "bodyFont": "\"OpenAI Sans\", \"OpenAI Sans Variable Scripts\", sans-serif",
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(23, 23, 23)"
+  },
+  "container": null,
+  "sticky": [],
+  "collage": [],
+  "collageStyles": [],
+  "allImgs": []
+}

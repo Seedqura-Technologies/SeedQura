@@ -1,0 +1,255 @@
+{
+  "vw": 390,
+  "imgs": [
+    {
+      "w": 493,
+      "h": 394,
+      "x": -229,
+      "y": 1625,
+      "xPct": -0.5859,
+      "wPct": 1.2629,
+      "aspect": 1.2496,
+      "alt": "side view of an indycar rendered in ASCII 0s and 1s with blu"
+    },
+    {
+      "w": 529,
+      "h": 387,
+      "x": 147,
+      "y": 1955,
+      "xPct": 0.3776,
+      "wPct": 1.3567,
+      "aspect": 1.3679,
+      "alt": "A black Formula 1 race car with the number 10 and OpenAI log"
+    },
+    {
+      "w": 442,
+      "h": 556,
+      "x": -119,
+      "y": 2422,
+      "xPct": -0.3059,
+      "wPct": 1.1335,
+      "aspect": 0.7956,
+      "alt": "Close-up of a young person smiling and wearing a headset wit"
+    },
+    {
+      "w": 447,
+      "h": 294,
+      "x": 67,
+      "y": 2760,
+      "xPct": 0.1718,
+      "wPct": 1.1464,
+      "aspect": 1.523,
+      "alt": "stylized black and white image of a pit crew member with a f"
+    },
+    {
+      "w": 342,
+      "h": 192,
+      "x": 24,
+      "y": 2775,
+      "xPct": 0.0615,
+      "wPct": 0.8769,
+      "aspect": 1.7778,
+      "alt": "Video about the partnership between OpenAI and Chip Ganassi "
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 6771,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up portrait of a person with medium-length dark hair, "
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 7276,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up of an older man with light skin and short hair smil"
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 7781,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up portrait of a young man smiling against a plain blu"
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 8286,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up of a young man with short dark hair wearing a light"
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 8791,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up portrait of a young man with short brown hair, ligh"
+    },
+    {
+      "w": 369,
+      "h": 435,
+      "x": 149,
+      "y": 8802,
+      "xPct": 0.3818,
+      "wPct": 0.9459,
+      "aspect": 0.8472,
+      "alt": "inverted image of a pit crew member working on a tire"
+    },
+    {
+      "w": 292,
+      "h": 292,
+      "x": 49,
+      "y": 9318,
+      "xPct": 0.1256,
+      "wPct": 0.7487,
+      "aspect": 1,
+      "alt": "Close-up of an older man with a bald head wearing glasses an"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": -990,
+      "y": 10231,
+      "xPct": -2.5397,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "Rear view of a race car in a garage with its rear wing displ"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": -649,
+      "y": 10231,
+      "xPct": -1.6654,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "A group of smiling people wearing racing team uniforms and c"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": -308,
+      "y": 10231,
+      "xPct": -0.791,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "A high-speed black and blue Formula 1 race car is captured f"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 33,
+      "y": 10231,
+      "xPct": 0.0833,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "A black IndyCar race car with OpenAI branding speeds on a tr"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 374,
+      "y": 10231,
+      "xPct": 0.9577,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "Close-up of a person wearing sunglasses and a helmet, with a"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 715,
+      "y": 10231,
+      "xPct": 1.8321,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "Close-up image of a racing helmet with a colorful design fea"
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 1056,
+      "y": 10231,
+      "xPct": 2.7064,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "Close-up of a blue and black racing car wing with the word \""
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 1397,
+      "y": 10231,
+      "xPct": 3.5808,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "A group of five people, four men in white racing suits with "
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 1738,
+      "y": 10231,
+      "xPct": 4.4551,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "A blue IndyCar race car with OpenAI branding is being towed "
+    },
+    {
+      "w": 325,
+      "h": 183,
+      "x": 2079,
+      "y": 10231,
+      "xPct": 5.3295,
+      "wPct": 0.8333,
+      "aspect": 1.7778,
+      "alt": "Rear view of a black race car in a pit lane with \"Research &"
+    },
+    {
+      "w": 440,
+      "h": 336,
+      "x": -120,
+      "y": 12352,
+      "xPct": -0.3077,
+      "wPct": 1.1295,
+      "aspect": 1.3101,
+      "alt": "diagram of a race track"
+    },
+    {
+      "w": 434,
+      "h": 730,
+      "x": -116,
+      "y": 13753,
+      "xPct": -0.2976,
+      "wPct": 1.1136,
+      "aspect": 0.5952,
+      "alt": "image of a man in a racing uniform surrounded by falling con"
+    },
+    {
+      "w": 648,
+      "h": 737,
+      "x": 41,
+      "y": 20396,
+      "xPct": 0.105,
+      "wPct": 1.6615,
+      "aspect": 0.8794,
+      "alt": "image of indycar engineers working on testing equipment"
+    }
+  ]
+}
