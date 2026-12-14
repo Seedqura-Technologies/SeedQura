@@ -197,13 +197,13 @@ export const cgrPage = {
       careers: { title: "Careers", subject: "Careers · seedqura.com" },
     } satisfies Record<ContactTopic, { title: string; subject: string }>,
   },
-  /** Health-a-thon 2026 — every tile opens Seedqura on LinkedIn. */
+  /** Health-a-thon 2026 — quiet two-frame note; opens Seedqura on LinkedIn. */
   healthathon: {
     id: "moments",
     eyebrow: "Moments",
     title: "Health-a-thon 2026",
-    lede: "Cancer Care track — on stage, in front of the jury, and a Special Recognition.",
-    link: { label: "More on LinkedIn", href: links.linkedin, newTab: true } satisfies SiteLink,
+    lede: "Cancer Care track · Special Recognition",
+    link: { label: "LinkedIn", href: links.linkedin, newTab: true } satisfies SiteLink,
     items: [
       {
         id: "presenting",
@@ -211,13 +211,6 @@ export const cgrPage = {
         src: "/media/healthathon/presenting.jpg",
         alt: "The Seedqura team presenting at Health-a-thon 2026",
         focus: "62% 42%",
-      },
-      {
-        id: "jury",
-        label: "Jury Q&A",
-        src: "/media/healthathon/team.jpg",
-        alt: "The Seedqura team on stage for the Health-a-thon 2026 jury Q&A",
-        focus: "50% 38%",
       },
       {
         id: "recognition",
