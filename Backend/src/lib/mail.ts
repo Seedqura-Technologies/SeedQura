@@ -41,7 +41,7 @@ function escapeHtml(value: string) {
 }
 
 /** Shared Seedqura branded email shell (table layout for client compatibility). */
-function emailLayout(opts: {
+export function emailLayout(opts: {
   preheader?: string;
   eyebrow?: string;
   title: string;
@@ -180,6 +180,8 @@ export async function sendMail(opts: {
   html: string;
   /** Plain-text fallback for clients that prefer or only support text. */
   text?: string;
+  /** So replies go to the person who wrote in (e.g. contact form). */
+  replyTo?: string;
   attachments?: { filename: string; content: Buffer | string }[];
 }) {
   const resend = client();
@@ -187,6 +189,7 @@ export async function sendMail(opts: {
     console.log("[mail] RESEND_API_KEY unset — logging email", {
       to: opts.to,
       subject: opts.subject,
+      replyTo: opts.replyTo,
     });
     return { ok: true, skipped: true as const };
   }
@@ -196,6 +199,7 @@ export async function sendMail(opts: {
     subject: opts.subject,
     html: opts.html,
     ...(opts.text ? { text: opts.text } : {}),
+    ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
     attachments: opts.attachments?.map((a) => ({
       filename: a.filename,
       content:

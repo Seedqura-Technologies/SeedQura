@@ -13,11 +13,19 @@ import {
   type ReactNode,
 } from "react";
 import { cgrPage, type ContactTopic } from "@/content/cgr-page";
+import { postJson } from "@/lib/api";
 
 const { contact } = cgrPage;
 
-/** Most mail clients choke on very long mailto URLs. */
 const MESSAGE_MAX = 1200;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Maps Lab dialog topics → Backend /api/contact subjects. */
+const topicSubject: Record<ContactTopic, string> = {
+  general: "General Inquiry",
+  collaborate: "Partnership",
+  careers: "Careers",
+};
 
 export function contactMailto(topic: ContactTopic, message = "", name = "") {
   const params = [`subject=${encodeURIComponent(contact.topics[topic].subject)}`];
@@ -115,28 +123,56 @@ function ContactDialog({
 }) {
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
-  const [sentHref, setSentHref] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+
+  const canSubmit =
+    name.trim().length >= 2 &&
+    emailRegex.test(email.trim()) &&
+    message.trim().length >= 10 &&
+    !sending;
+
+  const resetForm = () => {
+    setMessage("");
+    setName("");
+    setEmail("");
+    setSent(false);
+    setSending(false);
+    setError("");
+    setCopied(false);
+  };
 
   const handleOpenChange = (next: boolean) => {
     onOpenChange(next);
-    // Keep an unsent draft; clear once it has gone out (after the exit fade).
-    if (!next && sentHref) {
-      window.setTimeout(() => {
-        setMessage("");
-        setName("");
-        setSentHref(null);
-        setCopied(false);
-      }, 220);
+    if (!next && sent) {
+      window.setTimeout(resetForm, 220);
+    } else if (!next) {
+      setError("");
+      setSending(false);
     }
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!message.trim()) return;
-    const href = contactMailto(topic, message, name);
-    setSentHref(href);
-    window.location.assign(href);
+    if (!canSubmit) return;
+    setError("");
+    setSending(true);
+    try {
+      await postJson<{ ok?: boolean }>("/api/contact", {
+        name: name.trim(),
+        email: email.trim(),
+        subject: topicSubject[topic],
+        message: message.trim(),
+      });
+      setSent(true);
+    } catch {
+      setError(contact.sendError);
+    } finally {
+      setSending(false);
+    }
   };
 
   const copyEmail = async () => {
@@ -147,8 +183,6 @@ function ContactDialog({
       // Clipboard can be blocked; the address stays visible and selectable.
     }
   };
-
-  const sent = sentHref !== null;
 
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
@@ -166,7 +200,7 @@ function ContactDialog({
             <>
               <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-white/[0.09] bg-white/[0.03] py-2.5 pl-3.5 pr-2">
                 <a
-                  href={sentHref}
+                  href={contactMailto(topic)}
                   className="min-w-0 truncate text-[0.88rem] text-white/80 transition-colors hover:text-white"
                 >
                   {contact.email}
@@ -196,6 +230,7 @@ function ContactDialog({
                 required
                 rows={4}
                 maxLength={MESSAGE_MAX}
+                minLength={10}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={contact.messagePlaceholder}
@@ -208,23 +243,51 @@ function ContactDialog({
                 id="contact-name"
                 name="name"
                 type="text"
+                required
                 autoComplete="name"
                 maxLength={80}
+                minLength={2}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={contact.namePlaceholder}
                 className={`${fieldClass} mt-2.5 h-11`}
               />
+              <label htmlFor="contact-email" className="sr-only">
+                {contact.emailLabel}
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                maxLength={120}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={contact.emailPlaceholder}
+                className={`${fieldClass} mt-2.5 h-11`}
+              />
+              {error ? (
+                <p className="mt-3 text-[0.78rem] leading-relaxed text-red-300/90">
+                  {error}{" "}
+                  <a
+                    href={contactMailto(topic, message, name)}
+                    className="underline underline-offset-2 hover:text-white"
+                  >
+                    {contact.email}
+                  </a>
+                </p>
+              ) : null}
               <div className="mt-6 flex items-center justify-between gap-4">
                 <p className="min-w-0 truncate text-[0.75rem] text-white/28">
                   {contact.email}
                 </p>
                 <button
                   type="submit"
-                  disabled={!message.trim()}
+                  disabled={!canSubmit}
                   className={primaryButtonClass}
                 >
-                  {contact.submit}
+                  {sending ? contact.sending : contact.submit}
                 </button>
               </div>
             </form>
