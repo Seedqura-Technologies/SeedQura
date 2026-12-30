@@ -354,8 +354,8 @@ export const cgrPage = {
         id: "sampoorna-story",
         name: "Sampoorna",
         subtitle: "Continuity across pathways",
-        src: "/sampoorna-720.mp4",
-        poster: "/sampoorna-poster.jpg",
+        src: "/sampoorna-app.mp4",
+        poster: "/sampoorna-app-poster.jpg",
       },
     ],
     tech: {
